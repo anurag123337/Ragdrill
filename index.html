@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RagDrill: Can you defend your AI-written code?</title>
+<meta name="description" content="Paste AI-generated code and get grilled in a 3-minute strict viva.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{bg:'#09090B',acc:'#22C55E'},fontFamily:{sans:['Inter','system-ui','sans-serif'],mono:['"JetBrains Mono"','ui-monospace','monospace']}}}}
+</script>
+<style type="text/tailwindcss">
+.btn{@apply rounded-md bg-acc px-4 py-2.5 text-sm font-semibold text-black hover:brightness-110 transition}
+.ghost{@apply rounded-md border border-zinc-800 px-4 py-2 text-sm text-zinc-200 hover:border-zinc-600 transition}
+.field{@apply w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-acc focus:outline-none}
+.card{@apply rounded-xl border border-zinc-800 p-6}
+:focus-visible{@apply outline outline-2 outline-offset-2 outline-acc}
+</style>
+</head>
+<body class="bg-bg font-sans text-zinc-400 antialiased">
+
+<nav class="border-b border-zinc-900">
+  <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+    <a href="#" class="flex items-center gap-2 font-semibold text-white">
+      <span class="rounded border border-zinc-700 px-1.5 font-mono text-xs text-acc" aria-hidden="true">&gt;_</span>RagDrill
+    </a>
+    <div class="flex items-center gap-3 sm:gap-5">
+      <a href="#demo" class="text-sm hover:text-white">Try Demo</a>
+      <a href="#waitlist" class="ghost">Join Waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<main class="mx-auto max-w-5xl px-5">
+  <header class="py-20 text-center sm:py-28">
+    <span class="rounded-full border border-zinc-800 px-3 py-1 font-mono text-xs text-acc">For CS students who vibe-code</span>
+    <h1 class="mx-auto mt-6 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-6xl">Your AI wrote the code. Can you defend it?</h1>
+    <p class="mx-auto mt-5 max-w-xl text-base sm:text-lg">Paste any ChatGPT, Claude, or Cursor snippet. Get grilled in a 3-minute strict viva before your professor or interviewer catches you.</p>
+    <form id="waitlist" class="mx-auto mt-8 flex max-w-md scroll-mt-24 flex-col gap-2 sm:flex-row">
+      <input id="email" type="email" name="email" required placeholder="you@college.edu" aria-label="Email address" class="field">
+      <button id="joinBtn" class="btn whitespace-nowrap">Get Early Access</button>
+    </form>
+    <p id="formMsg" role="status" class="mt-3 text-sm text-zinc-500">No spam. Built for exams, vivas &amp; tech interviews.</p>
+  </header>
+
+  <section id="demo" class="scroll-mt-6 pb-24">
+    <h2 class="mb-6 text-2xl font-semibold text-white">Try a drill</h2>
+    <div class="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+      <div class="flex items-center justify-between border-b border-zinc-800 px-4 py-3 font-mono text-xs">
+        <span id="barTitle">lru_cache.cpp</span>
+        <span id="timer" class="text-acc">03:00</span>
+      </div>
+      <div id="setup" class="p-4 sm:p-6">
+        <div class="mb-3 flex flex-wrap gap-2">
+          <button type="button" class="ghost tab" data-k="lru">C++ LRU cache</button>
+          <button type="button" class="ghost tab" data-k="bin">Python binary search</button>
+          <button type="button" class="ghost tab" data-k="own">Paste my own code</button>
+        </div>
+        <textarea id="code" rows="14" spellcheck="false" readonly aria-label="Code to be drilled on" class="field font-mono !text-xs leading-relaxed sm:!text-sm"></textarea>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button type="button" id="start" class="btn">Start 3-Min Viva</button>
+          <span id="setupMsg" class="text-xs text-zinc-500">Simulated demo. Your code stays in your browser.</span>
+        </div>
+      </div>
+      <div id="quiz" class="hidden p-4 sm:p-6"></div>
+    </div>
+  </section>
+
+  <section class="pb-24">
+    <h2 class="mb-6 text-2xl font-semibold text-white">How it works</h2>
+    <div class="grid gap-4 md:grid-cols-3">
+      <div class="card"><h3 class="font-mono text-sm text-white"><span class="text-acc">01.</span> Paste AI Code</h3><p class="mt-3 text-sm">Drop in code from ChatGPT, Claude, or Cursor.</p></div>
+      <div class="card"><h3 class="font-mono text-sm text-white"><span class="text-acc">02.</span> Get Grilled</h3><p class="mt-3 text-sm">Answer 3–5 rapid-fire “why does this work?” questions.</p></div>
+      <div class="card"><h3 class="font-mono text-sm text-white"><span class="text-acc">03.</span> Fix Weak Spots</h3><p class="mt-3 text-sm">See where you’d freeze before the real viva or interview.</p></div>
+    </div>
+  </section>
+
+  <section class="pb-24">
+    <h2 class="mb-6 text-2xl font-semibold text-white">Pricing</h2>
+    <div class="mx-auto grid max-w-2xl gap-4 sm:grid-cols-2">
+      <div class="card">
+        <h3 class="font-medium text-white">Free</h3>
+        <p class="mt-2 text-3xl font-bold text-white">₹0</p>
+        <ul class="mt-4 space-y-2 text-sm"><li>2 drills/day</li><li>Basic score card</li></ul>
+      </div>
+      <div class="card !border-acc/40">
+        <div class="flex items-center justify-between"><h3 class="font-medium text-white">Pro</h3><span class="rounded border border-acc/40 px-2 py-0.5 font-mono text-xs text-acc">Coming Soon</span></div>
+        <p class="mt-2 text-3xl font-bold text-white">₹199 <span class="text-sm font-normal text-zinc-500">/ mo</span></p>
+        <ul class="mt-4 space-y-2 text-sm"><li>Unlimited drills</li><li>Strict interviewer mode</li><li>Weak-spot history</li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-zinc-900 px-5 py-8 text-center text-sm">
+  <p class="font-semibold text-white">RagDrill</p>
+  <p class="mt-1 text-zinc-500">© 2026 RagDrill. Stop copying blindly.</p>
+</footer>
+
+<script>
+// Formspree: 'https://formspree.io/f/yourId'
+// Google Forms: 'https://docs.google.com/forms/d/e/FORM_ID/formResponse' (also set the field below)
+// Empty string: emails are saved only in the visitor's own browser (localStorage).
+const WAITLIST_ENDPOINT = '';
+const GOOGLE_FORM_FIELD = 'entry.000000000'; // your form's email field ID
+
+const $ = id => document.getElementById(id);
+const SUCCESS = "You're on the early-access list. First 100 get Pro free for 1 month.";
+
+$('waitlist').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('email').value.trim(), btn = $('joinBtn'), msg = $('formMsg');
+  btn.disabled = true;
+  try {
+    if (!WAITLIST_ENDPOINT) {
+      const list = JSON.parse(localStorage.getItem('ragdrill_waitlist') || '[]');
+      if (!list.includes(email)) list.push(email);
+      localStorage.setItem('ragdrill_waitlist', JSON.stringify(list));
+    } else if (WAITLIST_ENDPOINT.includes('docs.google.com')) {
+      // Google hides the response (no-cors), so only network errors are caught
+      await fetch(WAITLIST_ENDPOINT, {method:'POST', mode:'no-cors', body:new URLSearchParams({[GOOGLE_FORM_FIELD]: email})});
+    } else {
+      const r = await fetch(WAITLIST_ENDPOINT, {method:'POST', headers:{Accept:'application/json'}, body:new URLSearchParams({email})});
+      if (!r.ok) throw new Error();
+    }
+    msg.textContent = SUCCESS;
+    msg.className = 'mt-3 text-sm text-acc';
+    e.target.reset();
+  } catch {
+    msg.textContent = "Couldn't save your email. Check your connection and try again.";
+    msg.className = 'mt-3 text-sm text-red-400';
+  }
+  btn.disabled = false;
+});
+
+// q = question, o = options (first one is correct; shuffled on screen)
+const PRESETS = {
+  lru: {file:'lru_cache.cpp', code:`class LRUCache {
+  int cap;
+  list<pair<int,int>> dq;  // front = most recent
+  unordered_map<int, list<pair<int,int>>::iterator> mp;
+public:
+  LRUCache(int c) : cap(c) {}
+  int get(int k) {
+    if (!mp.count(k)) return -1;
+    dq.splice(dq.begin(), dq, mp[k]);
+    return mp[k]->second;
+  }
+  void put(int k, int v) {
+    if (get(k) != -1) { mp[k]->second = v; return; }
+    if (dq.size() == cap) { mp.erase(dq.back().first); dq.pop_back(); }
+    dq.push_front({k, v});
+    mp[k] = dq.begin();
+  }
+};`, qs:[
+    {q:'Average time complexity of get() and put()?', o:['O(1) for both','O(log n) for both','O(1) get, O(n) put']},
+    {q:'Why a std::list and not a vector?', o:['Nodes move in O(1) and iterators stay valid','Lists are more cache-friendly','Vectors cannot store pairs']},
+    {q:'What happens if capacity is 0 and you call put()?', o:['Undefined behaviour: back() on an empty list','It silently does nothing','It returns -1']}
+  ]},
+  bin: {file:'binary_search.py', code:`def binary_search(arr, target):
+    lo, hi = 0, len(arr) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1`, qs:[
+    {q:'Worst-case time and extra space?', o:['O(log n) time, O(1) space','O(log n) time, O(log n) space','O(n) time, O(1) space']},
+    {q:'What must be true about arr for this to work?', o:['It is sorted in ascending order','It has no duplicates','Its length is a power of two']},
+    {q:'With duplicates, which index of target do you get?', o:['Any matching one, not necessarily the first','Always the first','Always the last']}
+  ]}
+};
+// Pasted code: typed answers, checked by keywords only
+const OWN = [
+  {q:'State the time and space complexity, and say which part dominates.', re:/o\s*\(/i, tip:'Give Big-O for both time and space, then point to the line that causes it.'},
+  {q:'Name an input that could break this. What happens?', re:/empty|null|none|zero|\b0\b|negative|duplicate|overflow|large|single|invalid/i, tip:'Try empty, zero, negative, duplicate and huge inputs.'},
+  {q:'Why this data structure or approach? Name one alternative.', re:/(because|since|faster|lookup|instead|than|memory).{3,}/i, tip:'Compare it with an alternative and name the trade-off.'}
+];
+
+let key, qs, i, score, weak, left, tick, done;
+
+function pick(k) {
+  key = k;
+  const own = k === 'own', box = $('code');
+  box.value = own ? '' : PRESETS[k].code;
+  box.readOnly = !own;
+  box.placeholder = 'Paste your code here';
+  $('barTitle').textContent = own ? 'your_snippet' : PRESETS[k].file;
+  $('setupMsg').textContent = 'Simulated demo. Your code stays in your browser.';
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.toggle('!border-acc', t.dataset.k === k);
+    t.setAttribute('aria-pressed', t.dataset.k === k);
+  });
+  if (own) box.focus();
+}
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => pick(t.dataset.k));
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text) n.textContent = text;
+  return n;
+}
+const clock = () => $('timer').textContent = '0' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+
+$('start').onclick = () => {
+  if ($('code').value.trim().length < 20) { $('setupMsg').textContent = 'Paste at least a few lines of code first.'; return; }
+  qs = key === 'own' ? OWN : PRESETS[key].qs;
+  i = 0; done = 0; score = 0; weak = []; left = 180; clock();
+  tick = setInterval(() => { left--; clock(); if (left <= 0) finish(); }, 1000);
+  $('setup').classList.add('hidden');
+  $('quiz').classList.remove('hidden');
+  ask();
+};
+
+function ask() {
+  const q = qs[i], box = $('quiz');
+  box.replaceChildren(
+    el('p', 'font-mono text-xs text-zinc-500', `Question ${i + 1} of ${qs.length}`),
+    el('h3', 'mt-2 text-lg font-medium text-white', q.q)
+  );
+  const code = el('pre', 'mt-4 max-h-56 overflow-auto rounded-md border border-zinc-800 p-3 font-mono text-xs', $('code').value);
+  const answers = el('div', 'mt-4 grid gap-2');
+  if (q.o) {
+    [...q.o].sort(() => Math.random() - .5).forEach(text => {
+      const b = el('button', 'ghost text-left', text);
+      b.onclick = () => grade(text === q.o[0], 'Correct answer: ' + q.o[0]);
+      answers.append(b);
+    });
+  } else {
+    const t = el('textarea', 'field'), b = el('button', 'btn justify-self-start', 'Submit answer');
+    t.rows = 3; t.placeholder = 'Type a quick answer'; t.setAttribute('aria-label', 'Your answer');
+    b.onclick = () => grade(q.re.test(t.value), q.tip);
+    answers.append(t, b);
+  }
+  box.append(code, answers);
+}
+
+function grade(ok, help) {
+  done++;
+  if (ok) score++; else weak.push(qs[i].q);
+  const next = el('button', 'btn mt-4', i < qs.length - 1 ? 'Next question' : 'See my score');
+  next.onclick = () => ++i < qs.length ? ask() : finish();
+  const box = $('quiz');
+  box.querySelectorAll('button, textarea').forEach(n => n.disabled = true);
+  box.append(el('p', 'mt-4 text-sm ' + (ok ? 'text-acc' : 'text-red-400'), (ok ? 'Holds up. ' : 'Shaky. ') + help), next);
+  next.focus();
+}
+
+function finish() {
+  clearInterval(tick);
+  qs.slice(done).forEach(q => weak.push(q.q)); // unanswered when time ran out
+  const verdict = score === 3 ? 'Yes.' : score === 2 ? 'Maybe.' : 'Not yet.';
+  const line = `RagDrill Survival Score: ${score}/3 — Would Pass a Viva? ${verdict}`;
+  const card = el('div', 'rounded-xl border border-acc/40 bg-bg p-6 text-center');
+  card.append(el('p', 'font-mono text-5xl font-semibold text-acc', score + '/3'), el('p', 'mt-3 font-medium text-white', line));
+  if (weak.length) card.append(el('p', 'mt-4 text-sm', 'Revise: ' + weak.join(' • ')));
+  card.append(el('p', 'mt-3 text-xs text-zinc-500', (left <= 0 ? 'Time’s up. ' : '') + 'Demo scoring is simulated.'));
+
+  const row = el('div', 'mt-4 flex flex-wrap justify-center gap-3');
+  const copy = el('button', 'ghost', 'Copy Score');
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(line + ' ' + location.href.split('#')[0]); copy.textContent = 'Copied'; }
+    catch { copy.textContent = 'Copy blocked: select the text above'; }
+  };
+  const join = el('a', 'btn', 'Join Waitlist for Real AI Grading');
+  join.href = '#waitlist';
+  join.onclick = () => setTimeout(() => $('email').focus({preventScroll:true}), 500);
+  const again = el('button', 'ghost', 'Try again');
+  again.onclick = () => {
+    $('quiz').classList.add('hidden');
+    $('setup').classList.remove('hidden');
+    $('timer').textContent = '03:00';
+  };
+  row.append(copy, join, again);
+  $('quiz').replaceChildren(card, row);
+}
+
+pick('lru');
+</script>
+</body>
+</html>
